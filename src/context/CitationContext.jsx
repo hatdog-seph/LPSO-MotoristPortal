@@ -129,6 +129,12 @@ export function CitationProvider({ children }) {
     return true;
   }, [clearSession]);
 
+  // re-fetch the citation (used after a payment so the receipt details load)
+  const refreshCitation = useCallback(
+    () => (token ? refresh(token) : Promise.resolve(false)),
+    [token, refresh],
+  );
+
   // On first load, if a token is already stored (e.g. page refresh),
   // re-validate it against the server and re-fetch the citation rather
   // than trusting anything cached client-side.
@@ -163,6 +169,7 @@ export function CitationProvider({ children }) {
         reportEnforcer,
         createQrphPayment,
         checkPaymentStatus,
+        refreshCitation,
       }}
     >
       {children}

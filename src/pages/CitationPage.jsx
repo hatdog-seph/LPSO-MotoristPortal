@@ -1,10 +1,10 @@
-import { ArrowRight, Car, CreditCard, MapPin, ReceiptText, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Car, CreditCard, FileText, MapPin, ReceiptText, ShieldCheck } from 'lucide-react';
 import { useCitation } from '../context/CitationContext';
 import PageHead from '../components/PageHead';
 import StatusBadge from '../components/StatusBadge';
 import InfoRow from '../components/InfoRow';
 
-export default function CitationPage({ setPage }) {
+export default function CitationPage({ setPage, onViewReceipt }) {
   const { citation } = useCitation();
   const isSettled = citation.status === 'Settled';
   return (
@@ -52,6 +52,14 @@ export default function CitationPage({ setPage }) {
           <span>Total amount due</span>
           <strong>₱{citation.total.toLocaleString()}</strong>
         </div>
+
+        {isSettled && citation.payment && (
+          <div className="card-actions">
+            <button className="primary wide" onClick={onViewReceipt}>
+              <FileText size={17} /> View receipt
+            </button>
+          </div>
+        )}
 
         {!isSettled && (
           <div className="card-actions">

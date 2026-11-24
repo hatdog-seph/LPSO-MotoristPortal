@@ -186,15 +186,20 @@ export async function buildCitationBundle(
     ]);
 
   let location = "";
+  // Note: citation_location only has barangay (no landmark column) - an
+  // earlier version of this query selected "barangay, landmark" together,
+  // which Postgrest rejects as an unknown-column error. Since the error was
+  // silently discarded, locationRow always came back null and this string
+  // was always empty, for every citation.
   const { data: locationRow } = citation.location_id
     ? await supabase
         .from("citation_location")
-        .select("barangay, landmark")
+        .select("barangay")
         .eq("location_id", citation.location_id)
         .maybeSingle()
     : { data: null };
-  if (locationRow) {
-    location = [locationRow.landmark, locationRow.barangay].filter(Boolean).join(", ");
+  if (locationRow?.barangay) {
+    location = locationRow.barangay;
   }
 
   const issuedDate = new Date(citation.issued_at);

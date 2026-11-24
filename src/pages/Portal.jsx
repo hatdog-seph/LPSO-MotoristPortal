@@ -8,6 +8,7 @@ import { useCitation } from '../context/CitationContext';
 const NOTIF_SEEN_KEY = 'motoristNotifSeen';
 import NavItem from '../components/NavItem';
 import PaymentModal from '../components/PaymentModal';
+import Receipt from '../components/Receipt';
 import Overview from './Overview';
 import CitationPage from './CitationPage';
 import PaymentPage from './PaymentPage';
@@ -17,7 +18,7 @@ import ViolationFinder from './ViolationFinder';
 
 export default function Portal() {
   const nav = useNavigate();
-  const { citation, isAuthenticated, loading, logout: endSession } = useCitation();
+  const { citation, isAuthenticated, loading, logout: endSession, refreshCitation } = useCitation();
   const [menu, setMenu] = useState(false);
   const [page, setPage] = useState('overview');
   const pageRef = useRef('overview');
@@ -26,6 +27,13 @@ export default function Portal() {
   }, [page]);
   const [showPay, setShowPay] = useState(false);
   const [submitted, setSubmitted] = useState(null); // null | 'paid'
+  const [showReceipt, setShowReceipt] = useState(false);
+
+  // make sure receipt details are loaded for an already-paid citation
+  useEffect(() => {
+    if (isAuthenticated) refreshCitation();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated]);
   const [notifOpen, setNotifOpen] = useState(false);
   const [seenNotifId, setSeenNotifId] = useState(() => localStorage.getItem(NOTIF_SEEN_KEY));
 
@@ -188,8 +196,8 @@ export default function Portal() {
 
       <main className="content">
         {page === 'overview' && <Overview setPage={navigateTo} setShowPay={setShowPay} />}
-        {page === 'citation' && <CitationPage setPage={navigateTo} setShowPay={setShowPay} />}
-        {page === 'payment' && <PaymentPage submitted={submitted} setShowPay={setShowPay} />}
+        {page === 'citation' && <CitationPage setPage={navigateTo} setShowPay={setShowPay} onViewReceipt={() => setShowReceipt(true)} />}
+        {page === 'payment' && <PaymentPage submitted={submitted} setShowPay={setShowPay} onViewReceipt={() => setShowReceipt(true)} />}
         {page === 'violations' && <ViolationFinder />}
         {page === 'report' && <ReportEnforcer />}
         {page === 'help' && <HelpPage />}
@@ -198,12 +206,18 @@ export default function Portal() {
       {showPay && (
         <PaymentModal
           onClose={() => setShowPay(false)}
-          onPaid={() => {
+          onPaid={async () => {
+            await refreshCitation();
             setSubmitted('paid');
             setShowPay(false);
             navigateTo('payment');
+            setShowReceipt(true);
           }}
         />
+      )}
+
+      {showReceipt && citation?.payment && (
+        <Receipt citation={citation} onClose={() => setShowReceipt(false)} />
       )}
     </div>
   );

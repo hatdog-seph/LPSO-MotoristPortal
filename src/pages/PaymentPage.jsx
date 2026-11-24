@@ -1,15 +1,16 @@
-import { ArrowRight, CheckCircle2, QrCode, ReceiptText, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, FileText, QrCode, ReceiptText, ShieldCheck } from 'lucide-react';
 import { useCitation } from '../context/CitationContext';
 import PageHead from '../components/PageHead';
 import StatusBadge from '../components/StatusBadge';
 import Step from '../components/Step';
 
-export default function PaymentPage({ submitted, setShowPay }) {
+export default function PaymentPage({ submitted, setShowPay, onViewReceipt }) {
   const { citation } = useCitation();
+  const isPaid = submitted === 'paid' || citation.status === 'Settled';
   return (
     <>
       <PageHead eyebrow="PAYMENT" title="Payment dashboard" desc="Pay your outstanding citation - verification is fully automatic.">
-        {submitted === 'paid' ? (
+        {isPaid ? (
           <span className="status verified">
             <CheckCircle2 size={14} /> Payment confirmed
           </span>
@@ -39,7 +40,8 @@ export default function PaymentPage({ submitted, setShowPay }) {
             <strong>₱{citation.total.toLocaleString()}</strong>
           </div>
 
-          {submitted === 'paid' ? (
+          {isPaid ? (
+            <>
             <div className="submitted verified">
               <CheckCircle2 size={22} />
               <div>
@@ -47,6 +49,12 @@ export default function PaymentPage({ submitted, setShowPay }) {
                 <p>Your QR Ph payment was verified automatically by PayMongo. Your citation is now marked Settled.</p>
               </div>
             </div>
+            {citation.payment && (
+              <button className="primary wide" style={{ marginTop: 14 }} onClick={onViewReceipt}>
+                <FileText size={17} /> View receipt
+              </button>
+            )}
+            </>
           ) : (
             <button className="primary wide" onClick={() => setShowPay(true)}>
               Pay with QR Ph <ArrowRight size={18} />
