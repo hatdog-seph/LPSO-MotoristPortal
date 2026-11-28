@@ -77,9 +77,9 @@ export function CitationProvider({ children }) {
     clearSession();
   }, [clearSession]);
 
-  const reportEnforcer = useCallback(async ({ category, description, contact_info }) => {
+  const reportEnforcer = useCallback(async ({ category, description, contact_info, photos = [] }) => {
     const { data, error: fnError } = await supabase.functions.invoke('motorist-report-enforcer', {
-      body: { token, category, description, contact_info },
+      body: { token, category, description, contact_info, photos },
     });
     if (fnError || !data?.ok) {
       return { ok: false, error: data?.error || 'Could not submit report. Please try again.' };
