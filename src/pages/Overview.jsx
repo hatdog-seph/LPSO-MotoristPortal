@@ -34,7 +34,7 @@ export default function Overview({ setPage, setShowPay }) {
         icon={<Clock3 />}
         label="Status"
         value={citation.status}
-        sub={citation.status === 'Settled' ? 'Verified by PayMongo' : 'Awaiting payment'}
+        sub={citation.status === 'Settled' ? 'Payment confirmed' : 'Awaiting payment'}
         />
       </div>
 
@@ -88,9 +88,9 @@ export default function Overview({ setPage, setShowPay }) {
   <div>
     <b>How payment verification works</b>
     <p>
-      Pay through QR Ph and PayMongo confirms the transaction directly with LPSO the moment
-      it completes - verification is fully automatic, with no manual step and no reference
-      number to submit. Your citation updates to Settled as soon as PayMongo confirms it.
+      When you pay through QR Ph, your payment is confirmed with the LPSO automatically.
+      There is no reference number to submit. Your citation is updated to Settled once the
+      payment is confirmed.
     </p>
   </div>
 </div>

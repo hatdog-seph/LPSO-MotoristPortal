@@ -56,8 +56,8 @@ export default function Login() {
             <em>Pay with confidence.</em>
           </h1>
           <p>
-            Securely review your LPSO traffic citation and submit your digital payment
-            reference from any mobile device.
+            Securely review your LPSO traffic citation and pay your fine online
+            from any mobile device.
           </p>
           <div className="auth-points">
             <span>
@@ -113,7 +113,7 @@ export default function Login() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter Password (e.g. cruz0001)"
+                placeholder="Enter your password"
               />
             </label>
             <div className="field-hint" style={{ fontStyle: "italic" }}>

@@ -108,7 +108,7 @@ export default function ReportEnforcer() {
   const submit = async (e) => {
     e.preventDefault();
     if (description.trim().length < 10) {
-      setError('Please provide a bit more detail (at least 10 characters).');
+      setError('Please provide more detail (at least 10 characters).');
       return;
     }
     setError('');

@@ -44,7 +44,7 @@ export default function Portal() {
       return {
         id: `${citation.ticket}-settled`,
         title: 'Payment confirmed',
-        message: `Your QR Ph payment for ${citation.ticket} was verified by PayMongo. This citation is now Settled.`,
+        message: `Your QR Ph payment for ${citation.ticket} has been confirmed. This citation is now Settled.`,
         tone: 'success',
       };
     }
@@ -189,7 +189,7 @@ export default function Portal() {
           <ShieldCheck size={18} />
           <div>
             <b>Private access</b>
-            <p>This portal only displays the citation connected to your QR/ticket.</p>
+            <p>This portal shows only the citation linked to your ticket.</p>
           </div>
         </div>
       </div>

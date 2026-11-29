@@ -46,7 +46,7 @@ export default function LockedModal() {
           className="primary wide"
           style={{ width: '100%' }}
         >
-          Okay
+          OK
         </button>
       </div>
     </div>
