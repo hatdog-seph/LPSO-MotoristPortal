@@ -52,7 +52,7 @@ export default function Receipt({ citation, onClose }) {
             <div><dt>Payment method</dt><dd>{p.method}</dd></div>
             <div><dt>Motorist</dt><dd>{citation.motorist}</dd></div>
             <div><dt>Vehicle</dt><dd>{citation.vehicle}</dd></div>
-            {p.reference && <div className="wide"><dt>{p.method === 'Cash (Office)' ? 'Official receipt (OR) no.' : 'Payment reference'}</dt><dd className="mono">{p.reference}</dd></div>}
+            {p.reference && <div className="wide"><dt>Payment reference</dt><dd className="mono">{p.reference}</dd></div>}
           </dl>
 
           <table className="receipt-table">

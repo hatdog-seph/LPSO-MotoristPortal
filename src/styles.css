@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* ============================================================
    DESIGN TOKENS
@@ -3254,3 +3255,9 @@ select:focus {
   color: #8b95a3;
   margin-top: 9px;
 }
+
+/* ---------- Receipt fonts: same as the admin website ---------- */
+.receipt-paper, .receipt-actions { font-family: 'Inter', system-ui, sans-serif; }
+.receipt-head h2, .receipt-amount strong { font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: 0.01em; }
+.receipt-org, .receipt-paid { font-family: 'Inter', system-ui, sans-serif; }
+.receipt-grid dd.mono { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
