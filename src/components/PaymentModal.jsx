@@ -83,7 +83,7 @@ export default function PaymentModal({ onClose, onPaid }) {
 
         <div className="modal-amount">
           <span>Amount to pay</span>
-          <strong>₱{citation.total.toLocaleString()}</strong>
+          <strong>₱{citation.total.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
         </div>
 
         <div className="qrph-panel">

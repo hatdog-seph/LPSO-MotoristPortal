@@ -3261,3 +3261,5 @@ select:focus {
 .receipt-head h2, .receipt-amount strong { font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: 0.01em; }
 .receipt-org, .receipt-paid { font-family: 'Inter', system-ui, sans-serif; }
 .receipt-grid dd.mono { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+/* amount label and value side by side with space between */
+.modal-amount { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
