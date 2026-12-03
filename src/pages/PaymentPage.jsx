@@ -22,22 +22,22 @@ export default function PaymentPage({ submitted, setShowPay, onViewReceipt }) {
       <div className="payment-layout">
         <section className="card pay-summary">
           <div className="muted">AMOUNT DUE</div>
-          <div className="amount">₱{citation.total.toLocaleString()}</div>
+          <div className="amount">₱{citation.total.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
           <div className="pay-ticket">
             <ReceiptText size={17} /> {citation.ticket}
           </div>
           <div className="divider" />
           <div className="pay-line">
             <span>Violation fines</span>
-            <b>₱{citation.total.toLocaleString()}</b>
+            <b>₱{(citation.subtotal ?? citation.total).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
           </div>
           <div className="pay-line">
-            <span>Processing fee</span>
-            <b>₱0.00</b>
+            <span>Processing fee{citation.fee > 0 ? ` (${citation.feeRate}%)` : ''}</span>
+            <b>₱{(citation.fee || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
           </div>
           <div className="pay-total">
             <span>Total</span>
-            <strong>₱{citation.total.toLocaleString()}</strong>
+            <strong>₱{citation.total.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
           </div>
 
           {isPaid ? (

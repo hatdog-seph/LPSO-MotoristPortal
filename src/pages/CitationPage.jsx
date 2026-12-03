@@ -43,14 +43,26 @@ export default function CitationPage({ setPage, onViewReceipt }) {
                 <b>{v.code}</b>
                 <p>{v.title}</p>
               </div>
-              <strong>₱{v.fine.toLocaleString()}</strong>
+              <strong>₱{v.fine.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
             </div>
           ))}
         </div>
 
+        {citation.fee > 0 && (
+          <>
+            <div className="total-row">
+              <span>Fines subtotal</span>
+              <strong>₱{(citation.subtotal ?? 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
+            </div>
+            <div className="total-row">
+              <span>Processing fee ({citation.feeRate}%)</span>
+              <strong>₱{citation.fee.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
+            </div>
+          </>
+        )}
         <div className="total-row big">
           <span>Total amount due</span>
-          <strong>₱{citation.total.toLocaleString()}</strong>
+          <strong>₱{citation.total.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
         </div>
 
         {isSettled && citation.payment && (
