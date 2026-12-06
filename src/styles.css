@@ -3270,54 +3270,56 @@ select:focus {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 18px;
-  padding: 16px 18px;
-  border-radius: 14px;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  border-radius: 11px;
   background: var(--amberbg);
   border: 1.5px solid var(--gold);
   color: #5c4300;
 }
 .deadline-notice .dn-icon {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-  border-radius: 11px;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 9px;
   background: var(--gold);
   color: #3d2b00;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.deadline-notice .dn-body { flex: 999 1 360px; min-width: 0; }
-.deadline-notice h2 { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: #4a3300; }
-.deadline-notice p { margin: 0; font-size: 12px; line-height: 1.6; }
+.deadline-notice .dn-icon svg { width: 18px; height: 18px; }
+.deadline-notice .dn-body { flex: 999 1 340px; min-width: 0; }
+.deadline-notice h2 { margin: 0 0 2px; font-size: 13px; font-weight: 800; color: #4a3300; }
+.deadline-notice p { margin: 0; font-size: 11px; line-height: 1.5; }
 .deadline-notice .dn-side {
-  flex: 1 0 190px;
+  flex: 1 0 170px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 6px;
+  gap: 4px;
   text-align: right;
 }
 .deadline-notice .dn-left {
-  padding: 5px 11px;
+  padding: 3px 9px;
   border-radius: 999px;
   background: #3d2b00;
   color: #fff6dc;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
-.deadline-notice .dn-date { font-size: 11px; }
+.deadline-notice .dn-date { font-size: 10px; }
 .deadline-notice.urgent { background: #fbe7e3; border-color: #b23a2e; color: #6e1f17; }
 .deadline-notice.urgent .dn-icon { background: #b23a2e; color: #fff; }
 .deadline-notice.urgent h2 { color: #6e1f17; }
 .deadline-notice.urgent .dn-left { background: #b23a2e; color: #fff; }
 
 @media (max-width: 620px) {
-  .deadline-notice { padding: 13px; gap: 10px; margin-bottom: 14px; }
-  .deadline-notice .dn-icon { width: 36px; height: 36px; flex-basis: 36px; }
-  .deadline-notice h2 { font-size: 13px; }
-  .deadline-notice p { font-size: 10.5px; }
+  .deadline-notice { padding: 10px; gap: 8px; margin-bottom: 12px; }
+  .deadline-notice .dn-icon { width: 30px; height: 30px; flex-basis: 30px; }
+  .deadline-notice .dn-icon svg { width: 16px; height: 16px; }
+  .deadline-notice h2 { font-size: 12px; }
+  .deadline-notice p { font-size: 9.5px; }
   .deadline-notice .dn-side { align-items: flex-start; text-align: left; flex-basis: 100%; }
 }
