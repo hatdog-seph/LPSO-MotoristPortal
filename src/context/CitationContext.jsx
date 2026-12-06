@@ -5,7 +5,7 @@ const TOKEN_KEY = 'motoristToken';
 const CitationContext = createContext(null);
 
 const FALLBACK_LOCK_MESSAGE =
-  'Your 7 days time line is out of date the acc is locked and terminated to setteled your payment go to the lpso office to pay';
+  'Your 3 days time line is out of date the acc is locked and terminated to setteled your payment go to the lpso office to pay';
 
 
 async function readFunctionErrorBody(fnError) {
@@ -27,7 +27,7 @@ export function CitationProvider({ children }) {
   // token is being re-validated on page reload.
   const [loading, setLoading] = useState(() => !!localStorage.getItem(TOKEN_KEY));
   const [error, setError] = useState('');
-  // Set whenever the server reports the account's 7-day access window (from
+  // Set whenever the server reports the account's 3-day access window (from
   // citation.received_at) has closed - independent of the token's own
   // expiry and of paid/unpaid status. Any part of the app can watch this to
   // show the required lock popup, from a failed login attempt or from a

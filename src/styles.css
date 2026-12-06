@@ -3263,3 +3263,61 @@ select:focus {
 .receipt-grid dd.mono { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
 /* amount label and value side by side with space between */
 .modal-amount { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+
+
+/* ---- 3-day payment deadline notice (dashboard) ---- */
+.deadline-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--amberbg);
+  border: 1.5px solid var(--gold);
+  color: #5c4300;
+}
+.deadline-notice .dn-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 11px;
+  background: var(--gold);
+  color: #3d2b00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.deadline-notice .dn-body { flex: 999 1 360px; min-width: 0; }
+.deadline-notice h2 { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: #4a3300; }
+.deadline-notice p { margin: 0; font-size: 12px; line-height: 1.6; }
+.deadline-notice .dn-side {
+  flex: 1 0 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  text-align: right;
+}
+.deadline-notice .dn-left {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #3d2b00;
+  color: #fff6dc;
+  font-size: 12px;
+  font-weight: 700;
+}
+.deadline-notice .dn-date { font-size: 11px; }
+.deadline-notice.urgent { background: #fbe7e3; border-color: #b23a2e; color: #6e1f17; }
+.deadline-notice.urgent .dn-icon { background: #b23a2e; color: #fff; }
+.deadline-notice.urgent h2 { color: #6e1f17; }
+.deadline-notice.urgent .dn-left { background: #b23a2e; color: #fff; }
+
+@media (max-width: 620px) {
+  .deadline-notice { padding: 13px; gap: 10px; margin-bottom: 14px; }
+  .deadline-notice .dn-icon { width: 36px; height: 36px; flex-basis: 36px; }
+  .deadline-notice h2 { font-size: 13px; }
+  .deadline-notice p { font-size: 10.5px; }
+  .deadline-notice .dn-side { align-items: flex-start; text-align: left; flex-basis: 100%; }
+}

@@ -2,12 +2,18 @@
 
 const TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
-const LOCK_WINDOW_SECONDS = 60 * 60 * 24 * 7; // real account lock window, counted from citation.received_at, not login time
+const LOCK_WINDOW_SECONDS = 60 * 60 * 24 * 3; // real account lock window (3 days), counted from citation.received_at, not login time
 
 export const LOCK_MESSAGE =
-  "Your 7 days time line is out of date the acc is locked and terminated to setteled your payment go to the lpso office to pay";
+  "Your 3 days time line is out of date the acc is locked and terminated to setteled your payment go to the lpso office to pay";
 
-// checks whether the 7-day account lock window (from citation.received_at) has closed
+// the moment the 3-day online payment window closes (null when there is no start date)
+export function lockDeadline(receivedAt: string | null | undefined, issuedAt?: string | null): Date | null {
+  const start = new Date(receivedAt || issuedAt || "").getTime();
+  return isNaN(start) ? null : new Date(start + LOCK_WINDOW_SECONDS * 1000);
+}
+
+// checks whether the 3-day account lock window (from citation.received_at) has closed
 export function isPastLockWindow(receivedAt: string | null | undefined): boolean {
   if (!receivedAt) return false;
   const receivedMs = new Date(receivedAt).getTime();
@@ -142,9 +148,14 @@ export interface CitationBundle {
   vehicle: string;
   location: string;
   status: string;
-  total: number;
+  subtotal: number; // ordinance fines only
+  feeRate: number; // processing fee %, fixed when the ticket was issued
+  fee: number; // processing fee in pesos
+  total: number; // amount due = subtotal + fee
   enforcer: string;
   violations: { code: string; title: string; fine: number }[];
+  deadline: string | null; // ISO time the 3-day online payment window closes
+  lockDays: number; // length of that window in days
 }
 
 /// fetches a citation plus everything it references (motorist, vehicle, location, enforcer, violations) and shapes it into what the portal UI expects
@@ -155,7 +166,7 @@ export async function buildCitationBundle(
   const { data: citation, error: citationError } = await supabase
     .from("citation")
     .select(
-      "citation_id, ticket_number, enforcer_id, motorist_id, vehicle_id, location_id, issued_at, status, motorist_full_name, fine_amount",
+      "citation_id, ticket_number, enforcer_id, motorist_id, vehicle_id, location_id, issued_at, received_at, status, motorist_full_name, fine_amount, processing_fee_rate, processing_fee, total_amount_due",
     )
     .eq("citation_id", citationId)
     .maybeSingle();
@@ -186,11 +197,6 @@ export async function buildCitationBundle(
     ]);
 
   let location = "";
-  // Note: citation_location only has barangay (no landmark column) - an
-  // earlier version of this query selected "barangay, landmark" together,
-  // which Postgrest rejects as an unknown-column error. Since the error was
-  // silently discarded, locationRow always came back null and this string
-  // was always empty, for every citation.
   const { data: locationRow } = citation.location_id
     ? await supabase
         .from("citation_location")
@@ -198,14 +204,16 @@ export async function buildCitationBundle(
         .eq("location_id", citation.location_id)
         .maybeSingle()
     : { data: null };
-  if (locationRow?.barangay) {
-    location = locationRow.barangay;
+  if (locationRow) {
+    location = (locationRow.barangay || "").trim();
   }
 
+  // the server runs in UTC: format the issue time in Philippine time
   const issuedDate = new Date(citation.issued_at);
   const issuedFormatted = isNaN(issuedDate.getTime())
     ? citation.issued_at
     : issuedDate.toLocaleString("en-PH", {
+        timeZone: "Asia/Manila",
         year: "numeric",
         month: "long",
         day: "2-digit",
@@ -213,6 +221,9 @@ export async function buildCitationBundle(
         minute: "2-digit",
         hour12: true,
       });
+
+  const subtotal = Number(citation.fine_amount) || 0;
+  const fee = Number(citation.processing_fee) || 0;
 
   return {
     ticket: citation.ticket_number,
@@ -222,12 +233,17 @@ export async function buildCitationBundle(
     vehicle: vehicle ? `${vehicle.vehicle_type} • ${vehicle.plate_number}` : "—",
     location: location || "—",
     status: citation.status,
-    total: Number(citation.fine_amount) || 0,
+    subtotal,
+    feeRate: Number(citation.processing_fee_rate) || 0,
+    fee,
+    total: Number(citation.total_amount_due ?? subtotal + fee) || 0,
     enforcer: enforcer?.full_name ? `Officer ${enforcer.full_name}` : "—",
     violations: (violations || []).map((v: any) => ({
       code: v.ordinance_code,
       title: v.violation_description,
       fine: Number(v.fine_amount) || 0,
     })),
+    deadline: lockDeadline(citation.received_at)?.toISOString() ?? null, // same start as the lock itself
+    lockDays: LOCK_WINDOW_SECONDS / 86400,
   };
 }

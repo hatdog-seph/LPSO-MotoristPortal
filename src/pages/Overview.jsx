@@ -4,6 +4,7 @@ import PageHead from '../components/PageHead';
 import StatusBadge from '../components/StatusBadge';
 import Stat from '../components/Stat';
 import InfoRow from '../components/InfoRow';
+import DeadlineNotice from '../components/DeadlineNotice';
 
 export default function Overview({ setPage, setShowPay }) {
   const { citation } = useCitation();
@@ -16,6 +17,8 @@ export default function Overview({ setPage, setShowPay }) {
       >
         <StatusBadge status={citation.status} />
       </PageHead>
+
+      <DeadlineNotice citation={citation} />
 
       <div className="stats">
         <Stat
