@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertTriangle, CalendarClock } from 'lucide-react';
+import { Clock3 } from 'lucide-react';
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -16,8 +16,8 @@ const fmtDeadline = (d) =>
     hour12: true,
   });
 
-// Highlighted reminder of the 3-day online payment window. Turns red on the
-// last day. Hidden once the citation is settled.
+// Plain reminder of the 3-day online payment window, in the same style as the
+// portal's other notes. Red on the last day; hidden once settled.
 export default function DeadlineNotice({ citation }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -33,11 +33,11 @@ export default function DeadlineNotice({ citation }) {
   if (msLeft !== null && msLeft <= 0) return null; // the server locks the account at this point
 
   const lastDay = msLeft !== null && msLeft < DAY;
-  let left = null;
+  let left = '';
   if (msLeft !== null) {
     if (lastDay) {
       const h = Math.max(1, Math.ceil(msLeft / HOUR));
-      left = h === 1 ? 'Less than 1 hour left' : `${h} hours left`;
+      left = h === 1 ? 'less than 1 hour left' : `${h} hours left`;
     } else {
       const d = Math.ceil(msLeft / DAY);
       left = `${d} day${d === 1 ? '' : 's'} left`;
@@ -45,27 +45,17 @@ export default function DeadlineNotice({ citation }) {
   }
 
   return (
-    <section className={`deadline-notice${lastDay ? ' urgent' : ''}`} aria-labelledby="deadline-notice-title">
-      <div className="dn-icon">{lastDay ? <AlertTriangle size={22} /> : <CalendarClock size={22} />}</div>
-      <div className="dn-body">
-        <h2 id="deadline-notice-title">{lastDay ? 'Last day to pay online' : `${days}-day payment notice`}</h2>
-        <p>
-          {lastDay ? (
-            <>Your {days}-day payment period ends <b>today</b>. Pay now using the QR code. </>
-          ) : (
-            <>Please pay your fine online within <b>{days} days</b> of receiving your ticket. </>
-          )}
-          After the deadline, this account will be <b>locked</b> and you can only pay at the LPSO office.
-        </p>
-      </div>
-      {deadline && (
-        <div className="dn-side">
-          <span className="dn-left">{left}</span>
-          <span className="dn-date">
-            Deadline: <b>{fmtDeadline(deadline)}</b>
-          </span>
-        </div>
-      )}
-    </section>
+    <div className={`deadline-notice${lastDay ? ' urgent' : ''}`} role="note">
+      <Clock3 size={16} />
+      <p>
+        <b>{lastDay ? 'Last day to pay online.' : `Pay within ${days} days.`}</b>{' '}
+        {deadline ? (
+          <>Deadline: <b>{fmtDeadline(deadline)}</b> ({left}). </>
+        ) : (
+          <>You have {days} days from receiving your ticket to pay online. </>
+        )}
+        After this, your account will be locked and you can only pay at the LPSO office.
+      </p>
+    </div>
   );
 }

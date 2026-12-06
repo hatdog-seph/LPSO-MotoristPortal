@@ -3267,59 +3267,22 @@ select:focus {
 
 /* ---- 3-day payment deadline notice (dashboard) ---- */
 .deadline-notice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-  padding: 11px 14px;
-  border-radius: 11px;
+  margin-bottom: 16px;
+  border: 1px solid #ecd9a0;
   background: var(--amberbg);
-  border: 1.5px solid var(--gold);
-  color: #5c4300;
-}
-.deadline-notice .dn-icon {
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  border-radius: 9px;
-  background: var(--gold);
-  color: #3d2b00;
+  border-radius: 10px;
+  padding: 11px 14px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  gap: 9px;
+  color: #6b5100;
 }
-.deadline-notice .dn-icon svg { width: 18px; height: 18px; }
-.deadline-notice .dn-body { flex: 999 1 340px; min-width: 0; }
-.deadline-notice h2 { margin: 0 0 2px; font-size: 13px; font-weight: 800; color: #4a3300; }
-.deadline-notice p { margin: 0; font-size: 11px; line-height: 1.5; }
-.deadline-notice .dn-side {
-  flex: 1 0 170px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  text-align: right;
-}
-.deadline-notice .dn-left {
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #3d2b00;
-  color: #fff6dc;
-  font-size: 11px;
-  font-weight: 700;
-}
-.deadline-notice .dn-date { font-size: 10px; }
-.deadline-notice.urgent { background: #fbe7e3; border-color: #b23a2e; color: #6e1f17; }
-.deadline-notice.urgent .dn-icon { background: #b23a2e; color: #fff; }
-.deadline-notice.urgent h2 { color: #6e1f17; }
-.deadline-notice.urgent .dn-left { background: #b23a2e; color: #fff; }
+.deadline-notice > svg { color: var(--amber); flex: none; margin-top: 1px; }
+.deadline-notice p { margin: 0; font-size: 11px; line-height: 1.6; }
+.deadline-notice b { color: #4a3800; }
+.deadline-notice.urgent { border-color: #ecc3bc; background: #fdf1ef; color: #7a2a21; }
+.deadline-notice.urgent > svg, .deadline-notice.urgent b { color: #9e2f24; }
 
 @media (max-width: 620px) {
-  .deadline-notice { padding: 10px; gap: 8px; margin-bottom: 12px; }
-  .deadline-notice .dn-icon { width: 30px; height: 30px; flex-basis: 30px; }
-  .deadline-notice .dn-icon svg { width: 16px; height: 16px; }
-  .deadline-notice h2 { font-size: 12px; }
-  .deadline-notice p { font-size: 9.5px; }
-  .deadline-notice .dn-side { align-items: flex-start; text-align: left; flex-basis: 100%; }
+  .deadline-notice { padding: 10px 12px; margin-bottom: 12px; }
+  .deadline-notice p { font-size: 9.5px; line-height: 1.55; }
 }
